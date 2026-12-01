@@ -1,4 +1,5 @@
-// Card de Instagram (1080x1350) da Formação em Terapia Capilar Belnic, sem valor.
+// Card de anúncio (Meta) 1080x1350 da Formação em Terapia Capilar Belnic, sem valor.
+// O CTA aponta para o botão "Saiba mais" que o Meta coloca abaixo do criativo.
 // Área segura: 135px livres em cima e embaixo (todo o conteúdo entre y=135 e y=1215).
 // Gera o HTML com fontes, logo e foto embutidos e o Chrome (headless) transforma em PNG:
 //   node cards/formacao-card-01.mjs
@@ -76,7 +77,7 @@ h1 em { color: var(--areia); }
     <div>${icone.certificado}<span><small>Ganhe</small><b>Certificado, jaleco e placa</b></span></div>
   </div>
 
-  <div class="cta"><div><b>Pré-inscrição no link da bio</b><br><span>belniccosmeticos.com/formacao-terapia-capilar</span></div><i>→</i></div>
+  <div class="cta"><div><b>Clique em “Saiba mais”</b><br><span>e garanta sua pré-inscrição na turma ${f.turma}</span></div><i>↓</i></div>
 </body></html>`;
 
 const saida = join(aqui, 'formacao-card-01');
