@@ -10,3 +10,5 @@ _fonte/imagens/
 entrega/
 # Fotos originais enviadas pela Belnic (as usadas no site ficam em src/assets/img/formacao)
 fotos-prof-curso/
+# HTML intermediário dos cards (gerado com fontes e fotos embutidas)
+cards/*.html
