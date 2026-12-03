@@ -28,7 +28,11 @@ Hoje a pré-inscrição usa **o mesmo webhook da Green Week** (`/webhook/greenwe
 - `origem` = `site_formacao_terapia_capilar_2027`
 - `pagina` = `https://belniccosmeticos.com/formacao-terapia-capilar/`
 
-No n8n, coloque um nó **IF** logo depois do Webhook (`{{ $json.body.origem }}` começa com `site_formacao`). Assim os leads da formação vão para uma aba ou planilha própria e recebem um e-mail com outro assunto, em vez de "Novo Lead - Belnic Greenweek". Outra opção é criar um webhook só da formação e trocar o `endpoint`.
+**Configurado em 03/12/2026** no workflow `[BELNIC] GreenWeek` do n8n: depois da planilha (a mesma para os dois), o nó **IF "Formação ou Green Week?"** confere se `origem` começa com `site_formacao`.
+- **Sim** → nó **"E-mail Formação"**, com assunto "🎓 Novo Lead - Formação em Terapia Capilar - {nome}", cabeçalho "Belnic · Formação em Terapia Capilar" e mensagem de WhatsApp sobre a pré-inscrição.
+- **Não** (Green Week e lista de espera) → nó **"Send an Email"**, o e-mail original da Green Week, sem mudança.
+
+Testado com dois leads de teste ("TESTE Claude (apagar)"), um de cada origem: cada um seguiu o caminho certo.
 
 No formulário da formação, o campo `perfil` tem outras opções: Cabeleireiro(a), Dono(a) de salão, Terapeuta capilar, Esteticista, Profissional autônomo(a), Estudante da área e Outro.
 
