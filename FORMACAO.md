@@ -37,10 +37,10 @@ No formulário da formação, o campo `perfil` tem outras opções: Cabeleireiro
 | Evento | Quando dispara |
 |---|---|
 | `formacao_inicio_cadastro` | A pessoa clica no primeiro campo do formulário (uma vez) |
-| `lead_formacao` | Pré-inscrição preenchida corretamente **e** recebida pelo webhook (marque como **evento principal** no GA4) |
-| `generate_lead` | No mesmo momento, com `lead_source` = `formacao_terapia_capilar` (não marque como principal) |
+| `lead_formacao` | Pré-inscrição preenchida corretamente **e** recebida pelo webhook (não marque como principal) |
+| `generate_lead` | No mesmo momento, com `lead_source` = `formacao_terapia_capilar`. É o **evento principal** no GA4 (o mesmo da Green Week; separe pelo `lead_source`/`form_id`) |
 | `formacao_erro_envio` | O envio falhou |
 
-No GTM, para o Pixel da Meta contar a pré-inscrição como **Lead**, acrescente o evento `lead_formacao` ao acionador da tag `02 | Meta Pixel - Lead`, ou crie uma tag nova com esse acionador.
+No GTM, para o Pixel da Meta contar a pré-inscrição como **Lead**, troque o acionador da tag `02 | Meta Pixel - Lead` para o evento `generate_lead` (vale para a Green Week e para a formação).
 
 Também valem os eventos gerais do site: `contato_whatsapp`, `scroll_50`, `scroll_100` e `secao_vista`.

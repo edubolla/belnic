@@ -26,15 +26,15 @@ O sitemap é gerado a cada build (`dist/sitemap.xml`) com a página inicial e as
 
 O site já manda tudo; estes ajustes deixam os relatórios prontos para uso.
 
-**Status em 30/10/2026 (propriedade "Belnic Site", 340709277):** feitos os itens 1 (retenção 14 meses), 3 (11 dimensões), 5 (medição otimizada ligada, com *Interações com formulário* desligada para não gerar `form_submit` em envios incompletos) e 8 (já estava certo). Pendentes: 2 (marcar os eventos principais assim que `lead_greenweek` e `contato_whatsapp` aparecerem na lista, em até 24h), 4 (IPs) e 6/7 (vinculações).
+**Status em 30/10/2026 (propriedade "Belnic Site", 340709277):** feitos os itens 1 (retenção 14 meses), 3 (11 dimensões), 5 (medição otimizada ligada, com *Interações com formulário* desligada para não gerar `form_submit` em envios incompletos) e 8 (já estava certo). Pendentes: 2 (marcar `generate_lead` e `contato_whatsapp` como eventos principais), 4 (IPs) e 6/7 (vinculações).
 
 1. **Retenção de dados:** Administrador → Coleta e modificação de dados → Retenção de dados → **14 meses** (o padrão é 2, e apaga o histórico dos relatórios de exploração).
-2. **Eventos principais (conversões):** Administrador → Eventos principais → marque **`lead_greenweek`** e **`contato_whatsapp`**. Opcional: `download_catalogo`. Não marque `generate_lead` (é o mesmo lead do `lead_greenweek`). Os eventos aparecem na lista depois de acontecerem pelo menos uma vez; dá para criar o nome manualmente antes.
+2. **Eventos principais (conversões):** Administrador → Eventos principais → marque **`generate_lead`** (evento padrão do Google para lead: conta os cadastros da Green Week e as pré-inscrições da formação) e **`contato_whatsapp`**. Opcional: `download_catalogo`. **Não marque** `lead_greenweek` nem `lead_formacao`: disparam no mesmo momento que o `generate_lead` e o lead seria contado duas vezes. Se algum deles já estiver marcado, desmarque. Para separar os leads nos relatórios, use a dimensão `form_id` ou `lead_source`.
 3. **Dimensões personalizadas** (Administrador → Definições personalizadas → Criar, escopo **Evento**), uma para cada parâmetro: `local`, `botao`, `catalogo`, `secao`, `pergunta`, `perfil`, `ja_cliente`, `prioridade`, `cidade`, `link`, `form_id`.
 4. **Tráfego interno:** Administrador → Fluxos de dados → Web → Configurar tag → Definir tráfego interno, com o IP do escritório da Belnic e o seu. Depois, em Configurações de dados → Filtros de dados, ative o filtro "Internal Traffic".
 5. **Medição otimizada:** no fluxo de dados Web, deixe ligada (rolagem, cliques de saída, downloads, vídeo). Ela complementa os eventos do site.
 6. **Search Console:** Administrador → Vinculações de produtos → Search Console, para ver as buscas do Google dentro do GA4.
-7. **Google Ads** (se for anunciar): Vinculações de produtos → Google Ads, e importe `lead_greenweek` como conversão.
+7. **Google Ads** (se for anunciar): Vinculações de produtos → Google Ads, e importe `generate_lead` como conversão.
 8. **Fuso e moeda:** Administrador → Configurações da propriedade → America/Sao_Paulo e Real (BRL).
 
 **Grupos de conteúdo:** cada página manda o `content_group` pelo 1º trecho do endereço (`inicio`, `greenweek`, `links`, `politicas-de-privacidade`…). Em Relatórios → Engajamento → Páginas, troque a dimensão para "Grupo de conteúdo".
@@ -58,15 +58,15 @@ Todos vão para o GA4 (via `gtag`, numa fila própria chamada `gaLayer`) e para 
 | `clique_email` | Clique no e-mail | `local` |
 | `abrir_mapa` | Abre o mapa de cidades atendidas | `local` |
 | `greenweek_inicio_cadastro` | Começou a preencher o cadastro da Green Week | — |
-| `lead_greenweek` | Cadastro da Green Week preenchido corretamente e aceito pelo webhook (**marque como evento principal**) | `form_id`, `lead_source`, `perfil`, `ja_cliente`, `prioridade`, `cidade` |
-| `generate_lead` | Mesmo momento do `lead_greenweek` (evento recomendado do GA4; não marque como principal) | `form_id`, `lead_source`, `perfil`, `ja_cliente`, `prioridade`, `cidade` |
-| `lead_formacao` | Pré-inscrição da Formação em Terapia Capilar recebida pelo webhook (**marque como evento principal**). Também dispara `generate_lead`. Veja [FORMACAO.md](FORMACAO.md) | `form_id`, `lead_source`, `perfil`, `ja_cliente`, `prioridade`, `cidade` |
+| `lead_greenweek` | Cadastro da Green Week preenchido corretamente e aceito pelo webhook (não marque como principal: use o `generate_lead`) | `form_id`, `lead_source`, `perfil`, `ja_cliente`, `prioridade`, `cidade` |
+| `generate_lead` | Qualquer lead enviado com sucesso: cadastro da Green Week ou pré-inscrição da formação (**evento principal no GA4**). Só dispara quando o formulário está completo e o webhook responde OK; nunca com campos faltando, robô (honeypot), erro no webhook ou sem internet, e uma vez só mesmo com cliques repetidos (testado em 03/12/2026) | `form_id`, `lead_source`, `perfil`, `ja_cliente`, `prioridade`, `cidade` |
+| `lead_formacao` | Pré-inscrição da Formação em Terapia Capilar recebida pelo webhook (não marque como principal: use o `generate_lead`, que dispara junto). Veja [FORMACAO.md](FORMACAO.md) | `form_id`, `lead_source`, `perfil`, `ja_cliente`, `prioridade`, `cidade` |
 | `formacao_inicio_cadastro`, `formacao_erro_envio` | Início do preenchimento e falha no envio da pré-inscrição da formação | `form_id` (e `erro`) |
 | `greenweek_erro_envio` | O envio do cadastro falhou | `erro` |
 | `busca_produto` | Busca no catálogo (só no site completo) | `termo` |
 | `filtro_produto` | Filtro do catálogo (só no site completo) | `filtro` |
 
-O Meta Pixel fica todo no GTM (tags `00 | Meta Pixel - PageView`, `01 | Meta Pixel - Contact` no evento `contato_whatsapp` e `02 | Meta Pixel - Lead` no evento `lead_greenweek`). O código do site não chama `fbq` direto, para não duplicar. Não crie tag do GA4 no GTM: o GA4 já roda direto no site.
+O Meta Pixel fica todo no GTM (tags `00 | Meta Pixel - PageView`, `01 | Meta Pixel - Contact` no evento `contato_whatsapp` e `02 | Meta Pixel - Lead` no evento `lead_greenweek`; troque o acionador para `generate_lead` para o Pixel contar também as pré-inscrições da formação). O código do site não chama `fbq` direto, para não duplicar. Não crie tag do GA4 no GTM: o GA4 já roda direto no site.
 
 ## 5. O que acompanhar
 
