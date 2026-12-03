@@ -26,7 +26,7 @@ O sitemap é gerado a cada build (`dist/sitemap.xml`) com a página inicial e as
 
 O site já manda tudo; estes ajustes deixam os relatórios prontos para uso.
 
-**Status em 30/10/2026 (propriedade "Belnic Site", 340709277):** feitos os itens 1 (retenção 14 meses), 3 (11 dimensões), 5 (medição otimizada ligada, com *Interações com formulário* desligada para não gerar `form_submit` em envios incompletos) e 8 (já estava certo). Pendentes: 2 (marcar `generate_lead` e `contato_whatsapp` como eventos principais), 4 (IPs) e 6/7 (vinculações).
+**Status em 30/10/2026 (propriedade "Belnic Site", 340709277):** feitos os itens 1 (retenção 14 meses), 3 (11 dimensões), 5 (medição otimizada ligada, com *Interações com formulário* desligada para não gerar `form_submit` em envios incompletos) e 8 (já estava certo). Em 03/12/2026, `generate_lead` foi marcado como evento principal (os `lead_*` não estão marcados). Pendentes: 2 (`contato_whatsapp`, se quiser contar o clique no WhatsApp como conversão), 4 (IPs) e 6/7 (vinculações).
 
 1. **Retenção de dados:** Administrador → Coleta e modificação de dados → Retenção de dados → **14 meses** (o padrão é 2, e apaga o histórico dos relatórios de exploração).
 2. **Eventos principais (conversões):** Administrador → Eventos principais → marque **`generate_lead`** (evento padrão do Google para lead: conta os cadastros da Green Week e as pré-inscrições da formação) e **`contato_whatsapp`**. Opcional: `download_catalogo`. **Não marque** `lead_greenweek` nem `lead_formacao`: disparam no mesmo momento que o `generate_lead` e o lead seria contado duas vezes. Se algum deles já estiver marcado, desmarque. Para separar os leads nos relatórios, use a dimensão `form_id` ou `lead_source`.
