@@ -17,7 +17,13 @@ const ic = {
 const img = (p) => `/assets/img/${p}`;
 
 // Ordem = ordem na página. `destaque` deixa o card maior e com selo.
+const f = site.formacao;
 const links = [
+  {
+    // Formação em Terapia Capilar: card em destaque (selo + brilho), com UTM da bio
+    id: 'formacao', destaque: 'Inscrições abertas', titulo: 'Formação em Terapia Capilar', sub: `Turma ${f.turma} · ${f.datasCurto} · com ${f.docente}`,
+    href: `/formacao-terapia-capilar/?utm_source=instagram&utm_medium=bio&utm_campaign=formacao_terapia_capilar_${f.turma}`, foto: img('formacao/daia-maquete.webp'), foco: '50% 22%', icone: ic.livro, cor: 'areia',
+  },
   {
     // Escondido/mostrado por site.greenweek.linkNaBio (o card continua guardado aqui).
     id: 'greenweek', mostrar: site.greenweek.linkNaBio, destaque: `${site.greenweek.desconto} OFF · ${site.greenweek.lancamentoCurto.replace('.', '/')}`, titulo: 'Green Week Belnic', sub: 'Entre no Grupo VIP e participe do grande lançamento',
@@ -59,7 +65,7 @@ const downloads = [
 
 const card = (l, i) => `
     <a class="card${l.destaque ? ' card--destaque' : ''}" href="${esc(l.href)}" data-link="${l.id}"${l.externo ? ' target="_blank" rel="noopener"' : ''}${l.download ? ' download' : ''}${l.externo ? ' data-evento="whatsapp"' : ''} style="--i:${i}">
-      <img class="card__foto" src="${l.foto}" alt="" width="800" height="600" ${i < 3 ? 'loading="eager"' : 'loading="lazy"'} decoding="async">
+      <img class="card__foto" src="${l.foto}" alt="" width="800" height="600"${l.foco ? ` style="object-position:${l.foco}"` : ''} ${i < 3 ? 'loading="eager"' : 'loading="lazy"'} decoding="async">
       <span class="card__veu"></span>
       <span class="card__conteudo">
         <span class="card__icone card__icone--${l.cor}">${l.icone}</span>
@@ -144,12 +150,12 @@ export default ({ versao }) => {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Belnic | Links</title>
-<meta name="description" content="Links da Belnic Cosméticos: ${site.greenweek.linkNaBio ? 'Green Week, ' : ''}cursos, seja parceiro, site e catálogos Maison Visage, Mirra e Terapia Capilar.">
+<meta name="description" content="Links da Belnic Cosméticos: Formação em Terapia Capilar, ${site.greenweek.linkNaBio ? 'Green Week, ' : ''}cursos, seja parceiro, site e catálogos Maison Visage, Mirra e Terapia Capilar.">
 <meta name="robots" content="noindex, follow">
 <link rel="canonical" href="${site.url}${caminho}">
 <meta name="theme-color" content="#2F3B32">
 <meta property="og:title" content="Belnic | Links">
-<meta property="og:description" content="${site.greenweek.linkNaBio ? 'Green Week, ' : ''}Catálogos, cursos e WhatsApp da Belnic.">
+<meta property="og:description" content="Formação em Terapia Capilar, ${site.greenweek.linkNaBio ? 'Green Week, ' : ''}catálogos, cursos e WhatsApp da Belnic.">
 <meta property="og:image" content="${site.url}/assets/img/og-belnic.jpg">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
