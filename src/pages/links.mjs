@@ -22,7 +22,7 @@ const links = [
   {
     // Formação em Terapia Capilar: card em destaque (selo + brilho), com UTM da bio
     id: 'formacao', destaque: 'Inscrições abertas', titulo: 'Formação em Terapia Capilar', sub: `Turma ${f.turma} · ${f.datasCurto} · com ${f.docente}`,
-    href: `/formacao-terapia-capilar/?utm_source=instagram&utm_medium=bio&utm_campaign=formacao_terapia_capilar_${f.turma}`, foto: img('formacao/card-links.webp'), foco: '100% 40%', icone: ic.livro, cor: 'areia',
+    href: `/formacao-terapia-capilar/?utm_source=instagram&utm_medium=bio&utm_campaign=formacao_terapia_capilar_${f.turma}`, foto: img('formacao/daia-maquete.webp'), foco: '50% 22%', icone: ic.livro, cor: 'areia',
   },
   {
     // Escondido/mostrado por site.greenweek.linkNaBio (o card continua guardado aqui).
