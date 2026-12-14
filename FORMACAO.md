@@ -15,11 +15,12 @@ Código: `src/pages/formacao-terapia-capilar.mjs`. As fotos foram recortadas dos
 | `local`, `cidade` | Cidade como aparece na página ("Dois Irmãos/RS") e só o nome dela, para os dados estruturados |
 | `endereco` | "Rua Santa Helena, 423". Vira link para o Google Maps. Vazio = a página diz que o endereço é enviado na confirmação |
 | `docente` | Quem conduz |
-| `preco`, `parcelas` | Valor total e número de parcelas. A parcela é calculada (2.457,90 ÷ 10 = 245,79) |
-| `descontoVista` | Desconto à vista (`0.10` = 10%, calculado sobre o `preco`: 2.457,90 − 10% = 2.212,11). `0` = sem desconto |
+| `preco`, `parcelas`, `descontoVista` | Ficam guardados só como referência (R$ 2.457,90 em 10x; 10% à vista). **Desde 14/12/2026 o valor não aparece no site**: nem na página, nem no FAQ, nem nos dados estruturados, nem no llms.txt. O comercial informa o valor no WhatsApp depois da pré-inscrição |
 | `endpoint` | Webhook do n8n que recebe a pré-inscrição |
 
-O conteúdo aparece **por tema, sem dia nem horário**, a pedido da Belnic: a ordem muda conforme a dinâmica da turma, e um assunto pode passar de um dia para outro. Os 8 temas ficam no topo do arquivo da página (`modulos`). Para uma nova turma, troque as datas, o preço e os temas.
+O conteúdo aparece **por tema, sem dia nem horário**, a pedido da Belnic: a ordem muda conforme a dinâmica da turma, e um assunto pode passar de um dia para outro. Os 8 temas ficam no topo do arquivo da página (`modulos`). Para uma nova turma, troque as datas e os temas.
+
+**Formulário no topo (14/12/2026).** A pré-inscrição fica no topo da página, ao lado do título no computador e logo abaixo dele no celular (âncora `#inscricao`). Os CTAs do meio da página sobem até ele: "Quero saber mais", "Quero mais informações" e "Quero fazer minha pré-inscrição". O fim da página tem um bloco com tudo o que está incluso, as datas e o WhatsApp.
 
 ## Webhook (n8n)
 

@@ -626,3 +626,17 @@ h3, h4 { font-family: var(--sans); font-weight: 500; font-size: clamp(1.1rem, 3.
   .gw-exclusivo__painel.fm-belnic { grid-template-columns: 1.2fr .8fr; align-items: center; }
   .fm-info--claro { grid-template-columns: 1fr; }
 }
+
+/* Formação — formulário no topo (v2, sem preço) */
+.pagina-formacao .gw-hero__grade { align-items: start; }
+.fm-hero__form { margin-top: 8px; }
+.fm-hero__form .fm-form__titulo { margin-bottom: 6px; }
+.fm-form__sub { font-size: .95rem; color: var(--tinta-suave, #5b665e); margin: 0 0 18px; }
+.fm-objetivo-grade { align-items: center; }
+.fm-objetivo__foto img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; object-position: center 30%; border-radius: var(--raio-g); }
+.fm-fecho .gw-agora { margin-top: 16px; }
+.fm-fecho .fm-info { margin-bottom: 24px; }
+@media (min-width: 1024px) {
+  .fm-hero__atalho { display: none; }
+  .pagina-formacao .gw-hero__grade { grid-template-columns: 1fr minmax(400px, .9fr); }
+}

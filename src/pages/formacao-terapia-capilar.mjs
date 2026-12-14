@@ -13,7 +13,6 @@ const perfis = [
   'Profissional autônomo(a)', 'Estudante da área', 'Outro',
 ];
 
-const reais = (v) => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
 
 // Currículo da professora (enviado pela Belnic)
 const professora = {
@@ -61,10 +60,6 @@ export default ({ versao }) => {
   const caminho = '/formacao-terapia-capilar/';
   const f = site.formacao;
   const turma = esc(f.turma);
-  const parcela = reais(Math.round((f.preco / f.parcelas) * 100) / 100);
-  const preco = reais(f.preco);
-  const pctVista = Math.round((f.descontoVista || 0) * 100);
-  const precoVista = reais(Math.round(f.preco * (1 - (f.descontoVista || 0)) * 100) / 100);
   const local = f.endereco ? `${esc(f.endereco)} · ${esc(f.local)}` : esc(f.local);
   const mapa = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${f.endereco}, ${f.local}`)}`;
   const localLink = f.endereco ? `<a href="${mapa}" target="_blank" rel="noopener" data-evento="mapa">${local}</a>` : local;
@@ -82,9 +77,9 @@ export default ({ versao }) => {
     ['A formação tem certificado?',
       'Sim. O certificado é entregue no encerramento da formação. Você também recebe um jaleco e uma placa de reconhecimento de Terapeuta Capilar.'],
     ['Qual é o investimento?',
-      `${pctVista ? `${precoVista} à vista, com ${pctVista}% de desconto, ou ` : `${preco} à vista ou `}em até ${f.parcelas}x de ${parcela} (total de ${preco}). A forma de pagamento é combinada com a equipe Belnic na confirmação da vaga.`],
+      'O valor e as formas de pagamento são enviados pela equipe Belnic no WhatsApp, logo depois da sua pré-inscrição. A pré-inscrição é gratuita e não tem compromisso.'],
     ['Como funciona a inscrição?',
-      'Você preenche a pré-inscrição nesta página e a equipe Belnic chama você no WhatsApp para confirmar a vaga e combinar o pagamento.'],
+      'Você preenche a pré-inscrição nesta página e a equipe Belnic chama você no WhatsApp com todas as informações da formação. Se fizer sentido para você, a vaga é confirmada nessa conversa.'],
     ['A formação é teórica ou prática?',
       'As duas coisas. Os conteúdos teóricos são acompanhados de prática demonstrativa e de protocolos práticos de crescimento, fortalecimento, eletroterapia e protocolos integrados.'],
     ['O que a Belnic faz com os meus dados?',
@@ -115,13 +110,13 @@ export default ({ versao }) => {
   <div class="gw-armadilha" aria-hidden="true"><label>Não preencha<input type="text" name="site_empresa" tabindex="-1" autocomplete="off"></label></div>
   <label class="campo--cheio gw-aceite"><input type="checkbox" name="aceite" value="sim" required><span>Aceito receber o contato da Belnic pelo WhatsApp sobre a formação. Li a <a href="/politicas-de-privacidade/" target="_blank">política de privacidade</a>.</span></label>
   <div class="gw-erro campo--cheio" data-erro hidden role="alert"></div>
-  <div class="campo--cheio"><button class="btn btn--primario gw-enviar" type="submit"><span data-rotulo>Quero garantir minha vaga</span> ${icon.arrow}</button></div>
-  <p class="form__nota campo--cheio">A pré-inscrição não tem custo. A vaga é confirmada pela equipe Belnic no WhatsApp, junto com o pagamento.</p>
+  <div class="campo--cheio"><button class="btn btn--primario gw-enviar" type="submit"><span data-rotulo>Quero fazer minha pré-inscrição</span> ${icon.arrow}</button></div>
+  <p class="form__nota campo--cheio">Gratuita e sem compromisso. A equipe Belnic chama você no WhatsApp com todas as informações.</p>
 </form>
 <div class="gw-sucesso" data-sucesso hidden tabindex="-1">
   <span class="gw-sucesso__icone" aria-hidden="true">${simbolo}</span>
   <h3>Pré-inscrição recebida!</h3>
-  <p>A equipe Belnic vai chamar você no WhatsApp para confirmar a sua vaga na turma ${turma} e combinar o pagamento.</p>
+  <p>A equipe Belnic vai chamar você no WhatsApp com todas as informações da turma ${turma}.</p>
   <p>Enquanto isso, siga <a href="${site.instagram}" target="_blank" rel="noopener">${site.instagramUser}</a> para acompanhar as novidades.</p>
 </div>`;
 
@@ -150,13 +145,14 @@ export default ({ versao }) => {
         <li>${icones.hora}<span><small>Horário</small>${esc(f.horario)}</span></li>
         <li>${icones.local}<span><small>Local</small>${localLink}</span></li>
       </ul>
-      <a class="btn btn--claro gw-cta gw-entra" style="--d:4" href="#inscricao">Quero garantir minha vaga ${icon.arrow}</a>
-      <p class="gw-micro gw-entra" style="--d:5">Certificado incluso · Ganhe jaleco e placa de reconhecimento · Em até ${f.parcelas}x${pctVista ? ` ou ${pctVista}% off à vista` : ''}</p>
+      <a class="btn btn--claro gw-cta gw-entra fm-hero__atalho" style="--d:4" href="#inscricao">Quero fazer minha pré-inscrição ${icon.arrow}</a>
+      <p class="gw-micro gw-entra" style="--d:5">Certificado incluso · Ganhe jaleco e placa de reconhecimento</p>
     </div>
-    <figure class="gw-hero__visual fm-hero__visual">
-      <img src="/assets/img/formacao/turma-2026-completa.webp" alt="Turma 2026 da Formação em Terapia Capilar Belnic com os jalecos de Terapeuta Capilar" width="1000" height="939" fetchpriority="high" decoding="async">
-      <figcaption><small>Turma 2026</small>Formação em Terapia Capilar</figcaption>
-    </figure>
+    <div class="cartao gw-cartao fm-hero__form gw-entra" style="--d:3" id="inscricao">
+      <h2 class="fm-form__titulo">Quero saber mais sobre a formação</h2>
+      <p class="fm-form__sub">Preencha a pré-inscrição e receba todas as informações da turma ${turma} no WhatsApp.</p>
+      ${formulario}
+    </div>
   </div>
 </section>
 
@@ -166,6 +162,10 @@ export default ({ versao }) => {
 
 <section class="secao secao--branca">
   <div class="container">
+    <div class="dividido fm-objetivo-grade">
+    <figure class="fm-foto fm-objetivo__foto revela">
+      <img src="/assets/img/formacao/turma-2026-completa.webp" alt="Turma 2026 da Formação em Terapia Capilar Belnic com os jalecos de Terapeuta Capilar" width="1000" height="939" loading="lazy" decoding="async">
+    </figure>
     <div class="revela fm-objetivo">
       <span class="sobretitulo">Objetivo da formação</span>
       <h2>Terapia capilar não é só uma nova técnica. É uma nova frente de atuação.</h2>
@@ -176,6 +176,7 @@ export default ({ versao }) => {
         <li><strong>Novos atendimentos:</strong> queda, afinamento, caspa, oleosidade e outras queixas do dia a dia.</li>
         <li><strong>Mais valor profissional:</strong> precificação, venda de planos de tratamento e fidelização.</li>
       </ul>
+    </div>
     </div>
   </div>
 </section>
@@ -189,7 +190,7 @@ export default ({ versao }) => {
     </div>
     <div class="grade grade--2 grade--4 fm-conteudo">${conteudo}
     </div>
-    ${ctaMeio('Quero garantir minha vaga', 'Pré-inscrição gratuita · A equipe Belnic confirma a vaga pelo WhatsApp')}
+    ${ctaMeio('Quero saber mais', 'Pré-inscrição gratuita e sem compromisso')}
   </div>
 </section>
 
@@ -226,7 +227,7 @@ export default ({ versao }) => {
       <img class="revela" src="/assets/img/formacao/daia-aula.webp" alt="${esc(f.docente)} em uma aula de terapia capilar" width="600" height="750" loading="lazy" decoding="async">
     </div>
     <p class="fm-destaque revela">Conhecimento que sai da teoria e <strong>chega à prática</strong>.</p>
-    ${ctaMeio('Quero aprender com a ' + f.docente.split(' ')[0], 'Certificado incluso · Jaleco e placa de reconhecimento')}
+    ${ctaMeio('Quero mais informações', 'Certificado incluso · Jaleco e placa de reconhecimento')}
   </div>
 </section>
 
@@ -296,31 +297,25 @@ export default ({ versao }) => {
       <img class="revela" src="/assets/img/formacao/turma-2026-grupo.webp" alt="Foto oficial da turma 2026 da Formação em Terapia Capilar" width="1080" height="440" loading="lazy" decoding="async">
       <img class="revela" src="/assets/img/formacao/sala-aula.webp" alt="Aula teórica da turma 2026" width="1080" height="505" loading="lazy" decoding="async">
     </div>
-    ${ctaMeio('Quero fazer parte da turma ${f.turma}'.replace('${f.turma}', f.turma), 'Pré-inscrição gratuita · Em até ' + f.parcelas + 'x ou ' + pctVista + '% off à vista')}
+    ${ctaMeio('Quero fazer minha pré-inscrição', 'Gratuita e sem compromisso · Informações completas pelo WhatsApp')}
   </div>
 </section>
 
-<section class="secao secao--verde gw-cadastro" id="inscricao">
+<section class="secao secao--verde fm-fecho" id="incluso">
   <div class="container dividido">
     <div class="revela">
-      <span class="sobretitulo">Investimento · Turma ${turma}</span>
-      <h2>Garanta sua vaga na Formação em Terapia Capilar</h2>
-      <div class="fm-preco">
-        <span class="fm-preco__parcela"><small>em até ${f.parcelas}x de</small>${parcela}</span>
-        ${pctVista ? `<span class="fm-preco__vista">ou <strong>${precoVista} à vista</strong> <span class="fm-preco__selo">${pctVista}% de desconto</span></span>
-        <span class="fm-preco__total">Valor total parcelado: ${preco}</span>` : `<span class="fm-preco__vista">ou ${preco} à vista</span>`}
-      </div>
+      <span class="sobretitulo">Turma ${turma}</span>
+      <h2>Tudo o que está incluso na formação</h2>
       <ul class="lista-check fm-inclui">${inclui.map((i) => `<li>${esc(i)}</li>`).join('')}</ul>
+    </div>
+    <div class="revela">
       <ul class="fm-info fm-info--claro">
         <li>${icones.data}<span><small>Datas</small>${esc(f.datasTexto)}</span></li>
         <li>${icones.hora}<span><small>Horário</small>${esc(f.horario)}</span></li>
         <li>${icones.local}<span><small>Local</small>${localLink}</span></li>
       </ul>
-      <p class="gw-agora">Prefere conversar antes? <a href="${linkWhats(`Olá! Tenho dúvidas sobre a Formação em Terapia Capilar Belnic (turma ${f.turma}).`)}" target="_blank" rel="noopener" data-evento="whatsapp">Fale com a Belnic no WhatsApp</a>.</p>
-    </div>
-    <div class="cartao gw-cartao revela">
-      <h3 class="fm-form__titulo">Pré-inscrição</h3>
-      ${formulario}
+      <p><a class="btn btn--claro" href="#inscricao" data-cta="Quero fazer minha pré-inscrição">Quero fazer minha pré-inscrição ${icon.arrow}</a></p>
+      <p class="gw-agora">Prefere conversar antes? <a href="${linkWhats(`Olá! Quero saber mais sobre a Formação em Terapia Capilar Belnic (turma ${f.turma}).`)}" target="_blank" rel="noopener" data-evento="whatsapp">Fale com a Belnic no WhatsApp</a>.</p>
     </div>
   </div>
 </section>
@@ -329,7 +324,7 @@ export default ({ versao }) => {
   <div class="container">
     <div class="cabeca revela"><span class="sobretitulo">Dúvidas</span><h2>Perguntas frequentes sobre a formação</h2></div>
     ${faqHtml(faq)}
-    <p style="margin-top:32px"><a class="btn btn--primario" href="#inscricao">Quero garantir minha vaga ${icon.arrow}</a></p>
+    <p style="margin-top:32px"><a class="btn btn--primario" href="#inscricao" data-cta="Quero saber mais">Quero saber mais ${icon.arrow}</a></p>
   </div>
 </section>`;
 
@@ -348,7 +343,6 @@ export default ({ versao }) => {
         image: `${site.url}/assets/img/formacao/daia-maquete.webp`,
         alumniOf: [{ '@type': 'CollegeOrUniversity', name: 'Universidade Paranaense' }, { '@type': 'EducationalOrganization', name: 'ICosmetologia' }],
       },
-      offers: { '@type': 'Offer', price: f.preco.toFixed(2), priceCurrency: 'BRL', availability: 'https://schema.org/InStock', url: `${site.url}${caminho}#inscricao` },
     },
     image: [`${site.url}/assets/img/formacao/daia-maquete.webp`, `${site.url}/assets/img/formacao/turma-2026-completa.webp`],
   };
@@ -363,7 +357,7 @@ export default ({ versao }) => {
       versao,
       classeBody: 'pagina-gw pagina-formacao',
       imagem: '/assets/img/formacao/turma-2026-completa.webp',
-      campanha: { cta: 'Quero garantir minha vaga', alvo: '#inscricao', semTopo: true },
+      campanha: { cta: 'Quero saber mais', alvo: '#inscricao', semTopo: true },
       schema: [
         { '@type': 'WebPage', '@id': `${site.url}${caminho}#pagina`, url: `${site.url}${caminho}`, name: `Formação em Terapia Capilar Belnic ${f.turma}`, inLanguage: 'pt-BR', about: { '@id': `${site.url}${caminho}#curso` } },
         curso,
